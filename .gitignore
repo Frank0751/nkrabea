@@ -55,3 +55,6 @@ server.log
 .claude
 .zscripts
 upload/
+
+# Private handover sheet with passwords and keys. Never commit it.
+CREDENTIALS-PRIVATE.md

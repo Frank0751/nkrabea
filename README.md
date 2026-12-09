@@ -9,6 +9,37 @@ Built by [KoomBei Digital](https://koombei.com) under project KB-2026-009.
 Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · shadcn/ui · GSAP 3 ·
 Cloudinary · Web3Forms
 
+## Links
+
+| What | Where |
+|---|---|
+| Live site | https://www.nkrabeacultureandarts.org |
+| Content editing (Sanity Studio) | https://nkrabea.sanity.studio |
+| Code | https://github.com/Frank0751/nkrabea |
+
+## Picking this project up
+
+You need Node.js 20.9 or newer and Git.
+
+```bash
+git clone https://github.com/Frank0751/nkrabea.git
+cd nkrabea
+```
+
+No password or key is needed to run the site: the public identifiers are in the
+code and the content is read from Sanity's public dataset. Logins are never
+stored in this repository; Nkrabea hold them. Read [CLAUDE.md](CLAUDE.md)
+before changing anything: it records the rules the site is built on.
+
+To edit the content model, run the Studio as well:
+
+```bash
+cd studio
+npm install
+npx sanity login
+npm run dev
+```
+
 ## Running locally
 
 ```bash
@@ -20,7 +51,7 @@ npm run dev         # http://localhost:3000
 ## Checks
 
 ```bash
-npm run check           # lint, typecheck, WCAG contrast, font URLs
+npm run check           # lint, typecheck, WCAG contrast
 npm run check:contrast  # palette only, fails below WCAG 2.2 AA
 npm run build           # production build
 ```
@@ -91,8 +122,9 @@ donor's name and a reference starting `NKR-`.
 
 ## Content
 
-`src/lib/content.ts` is the single source of truth, taken from Nkrabea's own
-organisational profile. It carries a hard rule: nothing reaches the site that
+Sanity is the source of truth for what the site shows. `src/lib/content.ts`
+holds the built-in content used if Sanity cannot be reached, taken from
+Nkrabea's own organisational profile. It carries a hard rule: nothing reaches the site that
 the organisation cannot evidence.
 
 - Every figure declares a `kind` of `target`, `achieved` or `fact` with a
@@ -101,8 +133,8 @@ the organisation cannot evidence.
   the 1995 founding date carried by the earlier prototype. Nkrabea's profile
   documents only the 2021 incorporation. Moving an item out of that array
   requires written evidence from Nkrabea.
-- `EVENTS`, `TESTIMONIALS`, `PRESS` and `STORIES` are intentionally empty and
-  render honest empty states.
+- `EVENTS` and `TESTIMONIALS` start empty and render honest empty states;
+  `PRESS` and `STORIES` hold only the evidenced Ayawaso North training.
 
 See [CLAUDE.md](CLAUDE.md) for the full architecture, motion and styling
 conventions.
@@ -112,10 +144,8 @@ conventions.
 Nkrabea work with persons with disabilities and asked for the site to model
 good practice visibly, not just implement it.
 
-- An **animations on/off toggle** sits in the header. An explicit choice
-  overrides the operating system's reduced-motion setting in both directions
-  and persists across visits.
-- Contrast is enforced by `scripts/contrast.mjs`, which checks all 32 text
+- Animations follow the operating system's reduced-motion setting.
+- Contrast is enforced by `scripts/contrast.mjs`, which checks the text
   pairings in both themes and fails below WCAG 2.2 AA.
 - Skip link, visible focus states, one `<h1>` per page, labelled form fields
   and descriptive alt text on every image.
