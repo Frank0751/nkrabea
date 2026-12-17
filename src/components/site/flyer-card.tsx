@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Maximize2 } from "lucide-react";
 import type { Photo } from "@/lib/content";
+import { Tilt } from "./tilt";
 
 /**
  * A programme or event flyer: shown whole, never cropped, with a button that
@@ -17,12 +18,13 @@ export function FlyerCard({
   compact?: boolean;
 }) {
   return (
+    <Tilt className={compact ? "w-full sm:w-36" : "w-full max-w-xs"}>
     <a
       href={flyer.src}
       target="_blank"
       rel="noopener noreferrer"
       className={`group block overflow-hidden rounded-xl border border-border bg-muted/40 transition-colors hover:border-primary/50 ${
-        compact ? "w-full sm:w-36" : "w-full max-w-xs"
+        "w-full"
       }`}
     >
       <span className={`relative block ${compact ? "aspect-[3/4]" : "aspect-[4/5]"}`}>
@@ -40,5 +42,6 @@ export function FlyerCard({
         <span className="sr-only"> (opens full size in a new tab)</span>
       </span>
     </a>
+    </Tilt>
   );
 }

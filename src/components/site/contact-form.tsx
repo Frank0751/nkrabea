@@ -15,6 +15,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { FormUnavailable, Honeypot } from "./form-guard";
+import { FormSent } from "./success-check";
 import { FORMS_ENABLED, HONEYPOT_FIELD, submitToWeb3Forms } from "@/lib/web3forms";
 import { useOrg } from "./site-content-context";
 
@@ -29,6 +30,7 @@ const INTENTS = [
 export function ContactForm() {
   const org = useOrg();
   const [loading, setLoading] = React.useState(false);
+  const [sent, setSent] = React.useState(false);
   const [intent, setIntent] = React.useState("general");
   const formId = React.useId();
 
@@ -65,9 +67,7 @@ export function ContactForm() {
       );
       if (!result.ok) throw new Error(result.error);
 
-      toast.success(
-        "Your message has been sent. We aim to respond within three working days."
-      );
+      setSent(true);
       form.reset();
       setIntent("general");
     } catch (err) {
@@ -79,6 +79,17 @@ export function ContactForm() {
     } finally {
       setLoading(false);
     }
+  }
+
+  if (sent) {
+    return (
+      <FormSent
+        title="Message sent"
+        message="We aim to respond within three working days."
+        resetLabel="Send another message"
+        onReset={() => setSent(false)}
+      />
+    );
   }
 
   return (

@@ -30,6 +30,9 @@ import { getSiteContent } from "@/lib/site-content";
 export async function Hero() {
   const { org, homeHero, text } = await getSiteContent();
   const t = text.homePage;
+  const head = homeHero.headline.split(" ").filter(Boolean);
+  const words = [...head, ...homeHero.highlight.split(" ").filter(Boolean)];
+  const headWords = head.length;
   return (
     <section className="relative isolate flex min-h-svh items-center justify-center overflow-hidden bg-band text-band-foreground">
       <HeroBackdrop>
@@ -37,9 +40,18 @@ export async function Hero() {
       </HeroBackdrop>
 
       <div className="relative mx-auto flex w-full max-w-3xl flex-col items-center px-4 pb-32 pt-32 text-center sm:px-6 lg:pb-36 lg:pt-40">
-        <h1 className="hero-rise hero-rise-1 hero-title font-display text-hero">
-          {homeHero.headline}{" "}
-          <span className="text-accent">{homeHero.highlight}</span>
+        <h1 className="hero-title font-display text-hero">
+          {words.map((word, i) => (
+            <span key={`${word}-${i}`}>
+              <span
+                className={`hero-word${i >= headWords ? " text-accent" : ""}`}
+                style={{ animationDelay: `${0.05 + i * 0.07}s` }}
+              >
+                {word}
+              </span>
+              {i < words.length - 1 ? " " : ""}
+            </span>
+          ))}
         </h1>
 
         <p className="hero-rise hero-rise-2 mt-6 max-w-2xl text-lede text-band-foreground/90">

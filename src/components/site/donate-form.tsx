@@ -26,6 +26,7 @@ import {
   newReference,
 } from "@/lib/paystack";
 import { useOrg, useProgrammes } from "./site-content-context";
+import { SuccessCheck } from "./success-check";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -195,7 +196,7 @@ export function DonateForm() {
   if (status === "done" && receipt) {
     return (
       <div className="h-full rounded-2xl border-2 border-accent bg-card p-7 sm:p-9">
-        <Heart className="h-7 w-7 text-emphasis" aria-hidden="true" />
+        <SuccessCheck className="h-12 w-12 text-primary" />
         <h3
           ref={thanksRef}
           tabIndex={-1}

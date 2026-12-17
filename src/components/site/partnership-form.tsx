@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/select";
 import { useOrg, useProgrammes } from "./site-content-context";
 import { FormUnavailable, Honeypot } from "./form-guard";
+import { FormSent } from "./success-check";
 import { FORMS_ENABLED, HONEYPOT_FIELD, submitToWeb3Forms } from "@/lib/web3forms";
 
 const PARTNER_TYPES = [
@@ -30,6 +31,7 @@ export function PartnershipForm() {
   const org = useOrg();
   const programmes = useProgrammes();
   const [loading, setLoading] = React.useState(false);
+  const [sent, setSent] = React.useState(false);
   const [partnerType, setPartnerType] = React.useState("corporate");
   const [programme, setProgramme] = React.useState("any");
   const formId = React.useId();
@@ -76,9 +78,7 @@ export function PartnershipForm() {
       );
       if (!result.ok) throw new Error(result.error);
 
-      toast.success(
-        "Thank you. Your enquiry has reached the Executive Director, who will respond directly."
-      );
+      setSent(true);
       form.reset();
       setPartnerType("corporate");
       setProgramme("any");
@@ -91,6 +91,17 @@ export function PartnershipForm() {
     } finally {
       setLoading(false);
     }
+  }
+
+  if (sent) {
+    return (
+      <FormSent
+        title="Enquiry sent"
+        message="It has reached the Executive Director, who will respond directly."
+        resetLabel="Send another enquiry"
+        onReset={() => setSent(false)}
+      />
+    );
   }
 
   return (

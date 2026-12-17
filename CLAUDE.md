@@ -161,6 +161,7 @@ rewrites that one cloud's URLs.
   stay left-aligned with their text. The home hero carries no logo; the
   header already has it.
 - **Scroll animation**: `<Reveal>` and `<RevealGroup>`.
+- **Signature effects (December 2026, chosen with the client).** `<WhoWeServe>` is an image accordion at 1024px and up (the hovered or focused panel widens; below that it is a plain stack, so nothing depends on hover). The home headline rises word by word once (`.hero-word`). `<FormSent>` and `<SuccessCheck>` (`success-check.tsx`) replace the contact, partnership and newsletter forms after a confirmed send, with a tick that draws once and focus moved to the message; the donation receipt uses the same tick. `<Tilt>` (`tilt.tsx`) tilts flyers a few degrees for mouse users only. Each has a still fallback in both motion guard blocks in `globals.css`.
 - **CTA bands**: `<CtaBand>` at the bottom of a page.
 - **Rhythm line nodes**: put `data-rhythm-node` on each top-level `<section>`
   inside `<main>`. The rhythm line measures those and strikes a node as the

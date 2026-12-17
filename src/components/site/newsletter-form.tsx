@@ -6,12 +6,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { FormUnavailable, Honeypot } from "./form-guard";
+import { FormSent } from "./success-check";
 import { FORMS_ENABLED, HONEYPOT_FIELD, submitToWeb3Forms } from "@/lib/web3forms";
 import { useOrg } from "./site-content-context";
 
 export function NewsletterForm({ compact = false }: { compact?: boolean }) {
   const org = useOrg();
   const [loading, setLoading] = React.useState(false);
+  const [sent, setSent] = React.useState(false);
   const formId = React.useId();
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -40,9 +42,7 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
       );
       if (!result.ok) throw new Error(result.error);
 
-      toast.success(
-        "You are signed up. We will write when a programme opens or completes."
-      );
+      setSent(true);
       form.reset();
     } catch (err) {
       toast.error(
@@ -51,6 +51,18 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
     } finally {
       setLoading(false);
     }
+  }
+
+  if (sent) {
+    return (
+      <FormSent
+        compact
+        title="You are signed up"
+        message="We will write when a programme opens or completes."
+        resetLabel="Use a different email"
+        onReset={() => setSent(false)}
+      />
+    );
   }
 
   return (

@@ -645,6 +645,40 @@ h2.font-display {
   animation-delay: 0.44s;
 }
 
+/* The home headline: each word rises once, 12px and 0.5s, staggered. */
+@keyframes hero-word {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.hero-word {
+  display: inline-block;
+  opacity: 0;
+  animation: hero-word 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* The tick on a sent form draws once. Fully drawn when motion is off. */
+@keyframes check-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.check-circle {
+  stroke-dasharray: 132;
+  stroke-dashoffset: 132;
+  animation: check-draw 0.45s ease-out forwards;
+}
+.check-mark {
+  stroke-dasharray: 36;
+  stroke-dashoffset: 36;
+  animation: check-draw 0.3s ease-out 0.35s forwards;
+}
+
 /* Note: elements GSAP animates in are NOT hidden by CSS. Their hidden state is
    set in a layout effect, before paint, so that if JavaScript fails to run the
    content stays visible rather than invisible. */
@@ -736,9 +770,16 @@ h2.font-display {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-  :root:not([data-motion="on"]) .hero-rise {
+  :root:not([data-motion="on"]) .hero-rise,
+  :root:not([data-motion="on"]) .hero-word {
     opacity: 1 !important;
     transform: none !important;
+    animation: none !important;
+  }
+  :root:not([data-motion="on"]) .check-circle,
+  :root:not([data-motion="on"]) .check-mark {
+    stroke-dashoffset: 0 !important;
+    animation: none !important;
   }
   :root:not([data-motion="on"]) .rhythm-line,
   :root:not([data-motion="on"]) .kente-strip {
@@ -764,9 +805,16 @@ h2.font-display {
   transition-duration: 0.001ms !important;
   scroll-behavior: auto !important;
 }
-:root[data-motion="off"] .hero-rise {
+:root[data-motion="off"] .hero-rise,
+:root[data-motion="off"] .hero-word {
   opacity: 1 !important;
   transform: none !important;
+  animation: none !important;
+}
+:root[data-motion="off"] .check-circle,
+:root[data-motion="off"] .check-mark {
+  stroke-dashoffset: 0 !important;
+  animation: none !important;
 }
 :root[data-motion="off"] .rhythm-line,
 :root[data-motion="off"] .kente-strip {
