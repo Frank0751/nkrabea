@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Target, Users, HeartHandshake } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Hero } from "@/components/site/hero";
 import { Reveal, RevealGroup } from "@/components/site/reveal";
 import { CountUp } from "@/components/site/count-up";
@@ -19,12 +19,6 @@ export const metadata: Metadata = {
 
 /** Check Sanity for edits at most once a minute. */
 export const revalidate = 60;
-
-const FOCUS_ICONS = {
-  economic: Target,
-  inclusion: Users,
-  wellbeing: HeartHandshake,
-} as const;
 
 export default async function HomePage() {
   const c = await getSiteContent();
@@ -68,12 +62,9 @@ export default async function HomePage() {
               {c.focus.length > 0 && (
                 <RevealGroup className="mt-10 grid gap-6 sm:grid-cols-3">
                   {c.focus.map((focus, i) => {
-                    const Icon =
-                      FOCUS_ICONS[focus.id as keyof typeof FOCUS_ICONS] ?? Target;
                     return (
                       <div key={`${focus.title}-${i}`}>
-                        <Icon className="h-5 w-5 text-primary" aria-hidden="true" />
-                        <h3 className="mt-3 font-display text-base text-foreground">
+                        <h3 className="font-display text-base text-foreground">
                           {focus.title}
                         </h3>
                         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -100,7 +91,7 @@ export default async function HomePage() {
 
       {/* Featured programmes */}
       {c.programmes.length > 0 && (
-        <section data-rhythm-node className="bg-sand py-20 lg:py-28">
+        <section data-rhythm-node className="py-20 lg:py-28">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal className="mx-auto flex max-w-2xl flex-col items-center gap-5 text-center">
               <div>

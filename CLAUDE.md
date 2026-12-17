@@ -146,8 +146,8 @@ rewrites that one cloud's URLs.
   provider.
 - **Heroes are full-background and centred.** The photograph fills the
   section and the words sit centred on it. `<HeroBackdrop>` supplies the
-  layers (multiply wash, foot-heavy veil, a radial pool behind the column) that keep cream text at AA on any picture: 6.7:1 in the
-  centre against pure white, the worst case. `<PageHero>` takes an optional
+  layers (a multiply wash and one flat 60% ink scrim) that keep cream
+  text at AA on any picture: 5.5:1 against pure white, the worst case. `<PageHero>` takes an optional
   `photo`; without one it renders the same composition on the band alone.
 - **`<PhotoReel>`** is the homepage's movement: a crossfade through three
   stills with a slow push. It never advances to a frame whose image has not
@@ -229,6 +229,7 @@ rewrites that one cloud's URLs.
 - After changing any colour token, run `npm run check:contrast`. It fails the
   build on any pairing below WCAG 2.2 AA.
 - **Flat colour only (December 2026).** Hero and card scrims are one flat band-colour layer (60%, which holds cream text at 5.5:1 over pure white). No gradient scrims, glow blobs, cursor spotlights or endless loops. `.label-mono` is sentence case at 0.875rem, never small uppercase. No thick left borders on cards or quotes. The Instagram logo gradient and the share card are the only exceptions.
+- **Home page and cards (December 2026).** No icon rows, no pills (programme status is plain coloured text), no boxed or bordered cards on photo-led grids, and no divider lines inside the credibility strip. Gold is for the main action, not for whole bands.
 - No em dashes in copy. Mobile-first: test at 390px, 768px and 1280px.
 - One H1 per page, in the hero.
 

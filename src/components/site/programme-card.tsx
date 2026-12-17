@@ -7,15 +7,15 @@ const STATUS: Record<Programme["status"], { label: string; className: string }> 
   {
     running: {
       label: "Running",
-      className: "bg-primary/10 text-primary",
+      className: "text-primary",
     },
     fundraising: {
       label: "Raising funds",
-      className: "bg-accent/20 text-gold-ink",
+      className: "text-gold-ink",
     },
     vision: {
       label: "Long-term vision",
-      className: "bg-muted text-muted-foreground",
+      className: "text-muted-foreground",
     },
   };
 
@@ -30,19 +30,21 @@ export function ProgrammeCard({
   const photo = programme.photos?.[0];
 
   return (
-    <article className="spotlight-card card-lift flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card">
+    <article className="spotlight-card card-lift flex h-full flex-col">
       {photo && (
-        <PhotoFigure
-          photo={photo}
-          ratio="16/10"
-          bare
-          sizes="(max-width: 1024px) 100vw, 33vw"
-        />
+        <div className="overflow-hidden rounded-lg">
+          <PhotoFigure
+            photo={photo}
+            ratio="16/10"
+            bare
+            sizes="(max-width: 1024px) 100vw, 33vw"
+          />
+        </div>
       )}
-      <div className="flex flex-1 flex-col p-6 sm:p-7">
+      <div className="flex flex-1 flex-col pt-5">
         <div className="flex flex-wrap items-center gap-3">
           <span
-            className={`label-mono rounded-full px-2.5 py-1 ${status.className}`}
+            className={`label-mono ${status.className}`}
           >
             {status.label}
           </span>

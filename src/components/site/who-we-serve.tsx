@@ -40,17 +40,19 @@ export async function WhoWeServe() {
           {groups.map((group, i) => (
             <article
               key={`${group.title}-${i}`}
-              className="spotlight-card card-lift flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card"
+              className="spotlight-card card-lift flex h-full flex-col"
             >
               {group.photo && (
-                <PhotoFigure
-                  photo={group.photo}
-                  ratio="4/3"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  bare
-                />
+                <div className="overflow-hidden rounded-lg">
+                  <PhotoFigure
+                    photo={group.photo}
+                    ratio="4/3"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    bare
+                  />
+                </div>
               )}
-              <div className="flex flex-1 flex-col p-6">
+              <div className="flex flex-1 flex-col pt-5">
                 <h3 className="font-display text-lg leading-snug text-foreground">
                   {group.title}
                 </h3>

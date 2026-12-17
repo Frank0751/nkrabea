@@ -18,11 +18,11 @@ export async function ProofBar() {
   return (
     <section
       aria-label="Registration and governance"
-      className="border-y border-accent/30 bg-accent text-accent-foreground"
+      className="bg-sand text-foreground"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <dl
-          className={`grid grid-cols-2 divide-accent-foreground/15 sm:divide-x ${
+          className={`grid grid-cols-2 ${
             items.length >= 4 ? "lg:grid-cols-4" : items.length === 3 ? "lg:grid-cols-3" : ""
           }`}
         >
@@ -33,10 +33,10 @@ export async function ProofBar() {
             >
               <dt className="sr-only">{item.label}</dt>
               <dd>
-                <span className="block font-display text-2xl leading-none tracking-tight sm:text-3xl">
+                <span className="block font-display text-2xl leading-none tracking-tight text-foreground sm:text-3xl">
                   {item.value}
                 </span>
-                <span className="mt-2 block text-xs leading-snug text-accent-foreground/75 sm:text-sm">
+                <span className="mt-2 block text-sm leading-snug text-muted-foreground">
                   {item.label}
                 </span>
               </dd>

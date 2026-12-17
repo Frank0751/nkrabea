@@ -189,14 +189,9 @@ export function RegionChips({
 }) {
   return (
     <figure className="m-0">
-      <ul className="flex flex-wrap gap-2.5">
+      <ul className="flex flex-wrap gap-x-7 gap-y-2 font-display text-xl text-band-foreground sm:text-2xl">
         {regions.map((region) => (
-          <li
-            key={region}
-            className="rounded-full border border-band-foreground/25 bg-band-foreground/5 px-3.5 py-1.5 text-sm text-band-foreground/90"
-          >
-            {region}
-          </li>
+          <li key={region}>{region}</li>
         ))}
       </ul>
       <figcaption className="mt-5 text-xs leading-relaxed text-band-foreground/55">

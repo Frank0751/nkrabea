@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ShieldCheck } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Magnetic } from "./magnetic";
 import { ScrollCue } from "./scroll-cue";
@@ -68,7 +68,7 @@ export async function Hero() {
               asChild
               size="lg"
               variant="outline"
-              className="w-full border-band-foreground/35 bg-band/30 text-band-foreground backdrop-blur-sm hover:bg-band-foreground/10 hover:text-band-foreground sm:w-auto"
+              className="w-full border-band-foreground/50 bg-transparent text-band-foreground hover:bg-band-foreground/10 hover:text-band-foreground sm:w-auto"
             >
               <Link href="/get-involved">{t.s("heroSecondaryLabel")}</Link>
             </Button>
@@ -84,11 +84,7 @@ export async function Hero() {
           </Button>
         </div>
 
-        <p className="hero-rise hero-rise-4 mt-10 flex max-w-xl items-start justify-center gap-2.5 text-sm text-band-foreground/80">
-          <ShieldCheck
-            className="mt-0.5 h-4 w-4 shrink-0 text-accent"
-            aria-hidden="true"
-          />
+        <p className="hero-rise hero-rise-4 mt-10 max-w-xl text-sm text-band-foreground/80">
           <span>
             A registered Ghanaian NGO under the {org.registration}, operating
             nationally since {org.incorporated}.
