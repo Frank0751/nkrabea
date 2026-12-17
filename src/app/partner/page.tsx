@@ -77,7 +77,7 @@ export default async function PartnerPage() {
             {/* Four stacked entries set the height; the photograph matches it. */}
             <RevealGroup className="grid gap-8 lg:col-span-7 lg:content-center">
               {c.text.homePage.cards("audiences").map((audience, i) => (
-                <div key={`${audience.title}-${i}`} className="border-l-2 border-gold-edge/50 pl-5">
+                <div key={`${audience.title}-${i}`}>
                   <h3 className="font-display text-lg leading-snug text-foreground">
                     {audience.title}
                   </h3>
@@ -117,7 +117,7 @@ export default async function PartnerPage() {
                 <ul className="grid gap-5 sm:grid-cols-2">
                   {c.programmes.filter((p) => p.status === "fundraising").map(
                     (p) => (
-                      <li key={p.id} className="border-l-2 border-accent pl-5">
+                      <li key={p.id}>
                         <h3 className="font-display text-base leading-snug text-foreground">
                           {p.name}
                         </h3>

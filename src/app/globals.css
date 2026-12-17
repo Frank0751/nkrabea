@@ -327,9 +327,9 @@ h2.font-display {
 /* Small technical labels (dates, captions, badges) */
 .label-mono {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
   font-weight: 500;
 }
 
@@ -415,12 +415,7 @@ h2.font-display {
 }
 .photo-grade--deep {
   mix-blend-mode: normal;
-  background: linear-gradient(
-    to top,
-    color-mix(in oklch, var(--band) 90%, transparent) 0%,
-    color-mix(in oklch, var(--band) 55%, transparent) 42%,
-    color-mix(in oklch, var(--band) 26%, transparent) 100%
-  );
+  background: color-mix(in oklch, var(--band) 62%, transparent);
 }
 .photo-frame {
   background: var(--band);
@@ -442,53 +437,11 @@ h2.font-display {
 }
 .hero-veil {
   pointer-events: none;
-  background: linear-gradient(
-    to top,
-    color-mix(in oklch, var(--band) 92%, transparent) 0%,
-    color-mix(in oklch, var(--band) 52%, transparent) 45%,
-    color-mix(in oklch, var(--band) 26%, transparent) 100%
-  );
-}
-.hero-well {
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse 64% 60% at 50% 56%,
-    color-mix(in oklch, var(--band) 42%, transparent) 0%,
-    transparent 100%
-  );
+  /* One flat scrim. Over a pure white photograph, after the wash above,
+     cream text measures 5.5:1 against it. */
+  background: color-mix(in oklch, var(--band) 60%, transparent);
 }
 
-/* The mark in the hero: the logo in two concentric rings, the outer one
-   turning slowly. koombei-studio-skill Part 6's visual element. */
-.hero-mark {
-  position: relative;
-  display: inline-flex;
-  /* The badge brings its own black disc, so the mat is only a hairline. */
-  padding: 0.3rem;
-  border-radius: 9999px;
-  background: color-mix(in oklch, var(--band) 55%, transparent);
-}
-.hero-mark::before,
-.hero-mark::after {
-  content: "";
-  position: absolute;
-  border-radius: 9999px;
-  pointer-events: none;
-}
-.hero-mark::before {
-  inset: -0.5rem;
-  border: 1px solid color-mix(in oklch, var(--accent) 45%, transparent);
-}
-.hero-mark::after {
-  inset: -1.15rem;
-  border: 1px dashed color-mix(in oklch, var(--accent) 35%, transparent);
-  animation: hero-ring-spin 48s linear infinite;
-}
-@keyframes hero-ring-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
 
 /* ---------------------------------------------------------------------------
    The hero reel. Nkrabea have no video, so the motion comes from their
@@ -548,11 +501,7 @@ h2.font-display {
   width: 100%;
   transform-origin: top;
   height: calc(var(--rhythm-progress, 0) * 100%);
-  background: linear-gradient(
-    to bottom,
-    color-mix(in oklch, var(--accent) 35%, transparent),
-    var(--accent)
-  );
+  background: var(--accent);
 }
 .rhythm-node {
   position: absolute;
@@ -700,31 +649,9 @@ h2.font-display {
    set in a layout effect, before paint, so that if JavaScript fails to run the
    content stays visible rather than invisible. */
 
-/* Cursor spotlight on cards */
+/* Cards: the lift and the drawn rule live in .card-lift below. */
 .spotlight-card {
   position: relative;
-  isolation: isolate;
-}
-.spotlight-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  border-radius: inherit;
-  opacity: 0;
-  transition: opacity 260ms ease;
-  background: radial-gradient(
-    260px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    color-mix(in oklch, var(--accent) 13%, transparent),
-    transparent 68%
-  );
-}
-.spotlight-card:hover::before {
-  opacity: 1;
-}
-.spotlight-card > * {
-  position: relative;
-  z-index: 1;
 }
 
 /* ---------------------------------------------------------------------------
@@ -757,18 +684,6 @@ h2.font-display {
   transform: scaleX(1);
 }
 
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-.animate-marquee {
-  animation: marquee 38s linear infinite;
-}
-
 @keyframes scroll-cue {
   0% {
     transform: translateY(0);
@@ -783,7 +698,7 @@ h2.font-display {
   }
 }
 .animate-scroll-cue {
-  animation: scroll-cue 1.8s ease-in-out infinite;
+  animation: scroll-cue 1.8s ease-in-out 3;
 }
 
 .scroll-elegant {
@@ -829,13 +744,10 @@ h2.font-display {
   :root:not([data-motion="on"]) .kente-strip {
     display: none !important;
   }
-  :root:not([data-motion="on"]) .spotlight-card::before {
-    display: none !important;
-  }
   /* The reel stops rotating and stops pushing. The frame the server painted
      stays on screen, so the hero is still a photograph. */
   :root:not([data-motion="on"]) .ken-burns,
-  :root:not([data-motion="on"]) .hero-mark::after {
+  :root:not([data-motion="on"]) .animate-scroll-cue {
     animation: none !important;
   }
 }
@@ -860,10 +772,7 @@ h2.font-display {
 :root[data-motion="off"] .kente-strip {
   display: none !important;
 }
-:root[data-motion="off"] .spotlight-card::before {
-  display: none !important;
-}
 :root[data-motion="off"] .ken-burns,
-:root[data-motion="off"] .hero-mark::after {
+:root[data-motion="off"] .animate-scroll-cue {
   animation: none !important;
 }

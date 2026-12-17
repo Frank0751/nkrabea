@@ -186,7 +186,7 @@ export function StoryArticle({
           )}
 
           {story.thanks && (
-            <p className="mt-7 border-l-2 border-gold-edge pl-4 text-base leading-relaxed text-foreground/90">
+            <p className="mt-7 text-lg leading-relaxed text-foreground/90">
               {story.thanks}
             </p>
           )}

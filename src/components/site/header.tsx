@@ -82,7 +82,7 @@ export function SiteHeader() {
               Nkrabea
             </span>
             <span
-              className={`font-mono text-[9px] uppercase tracking-[0.16em] ${
+              className={`font-mono text-xs tracking-wide ${
                 transparent
                   ? "text-band-foreground/70"
                   : "text-muted-foreground"

@@ -43,7 +43,7 @@ export function TextSizeToggle({ onDark = false }: { onDark?: boolean }) {
       <Type className="h-4 w-4" aria-hidden="true" />
       <span
         aria-hidden="true"
-        className={`font-mono text-[10px] uppercase tracking-wider ${
+        className={`font-mono text-xs ${
           onDark ? "text-band-foreground/60" : "text-muted-foreground/80"
         }`}
       >

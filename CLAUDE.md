@@ -228,6 +228,7 @@ rewrites that one cloud's URLs.
   clears 4.5:1 against whatever the element sits on and cannot fail contrast.
 - After changing any colour token, run `npm run check:contrast`. It fails the
   build on any pairing below WCAG 2.2 AA.
+- **Flat colour only (December 2026).** Hero and card scrims are one flat band-colour layer (60%, which holds cream text at 5.5:1 over pure white). No gradient scrims, glow blobs, cursor spotlights or endless loops. `.label-mono` is sentence case at 0.875rem, never small uppercase. No thick left borders on cards or quotes. The Instagram logo gradient and the share card are the only exceptions.
 - No em dashes in copy. Mobile-first: test at 390px, 768px and 1280px.
 - One H1 per page, in the hero.
 
